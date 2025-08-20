@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listar Vuelos</title>
+</head>
+<body>
+    <h1>Lista de Vuelos</h1>
+
+    {% for vuelo in vuelos %}
+        <p>
+            <strong>ID:</strong> {{ vuelo.id }} <br>
+            
+            <strong>Nombre:</strong> 
+            {% if vuelo.tipo == "Internacional" %}
+                <strong>{{ vuelo.nombre }}</strong>
+            {% else %}
+                {{ vuelo.nombre }}
+            {% endif %}
+            <br>
+            
+            <strong>Tipo:</strong> {{ vuelo.tipo }} <br>
+            
+            <strong>Precio:</strong> 
+            {% if vuelo.tipo == "Nacional" %}
+                <span style="color: blue;">${{ vuelo.precio }}</span>
+            {% else %}
+                ${{ vuelo.precio }}
+            {% endif %}
+        </p>
+        <hr>
+    {% empty %}
+        <p>No hay vuelos registrados</p>
+    {% endfor %}
+    <a href="{% url 'index' %}">⬅️ Volver al inicio</a>
+</body>
+</html>
